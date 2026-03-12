@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ola Bookings Analytics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ======= NAVBAR ======= -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-dot"></span>
+        <span class="logo-text">OLA <span class="accent">Analytics</span></span>
+      </div>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#insights">Insights</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="nav-badge">Final Year Project</div>
+    </div>
+  </header>
+
+  <!-- ======= HERO ======= -->
+  <section class="hero" id="overview">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-tag">📊 Ride Intelligence Platform</div>
+      <h1 class="hero-title">
+        Ola Bookings<br>
+        <span class="hero-highlight">Analytics Dashboard</span>
+      </h1>
+      <p class="hero-sub">
+        A comprehensive Power BI-powered analytics platform exploring booking trends, revenue streams, 
+        cancellation patterns, and rider ratings — built as a final year group project.
+      </p>
+      <div class="hero-cta">
+        <a href="#dashboard" class="btn-primary">Explore Dashboard →</a>
+        <a href="#insights" class="btn-secondary">View Insights</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-icon">🛺</div>
+        <div class="stat-label">Total Bookings Tracked</div>
+        <div class="stat-val">100K+</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📈</div>
+        <div class="stat-label">Dashboard Pages</div>
+        <div class="stat-val">5</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-label">Live Data Visuals</div>
+        <div class="stat-val">20+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= DASHBOARD TABS ======= -->
+  <section class="dashboard-section" id="dashboard">
+    <div class="section-header">
+      <span class="section-tag">Interactive Report</span>
+      <h2>Power BI Dashboard</h2>
+      <p>Navigate through 5 report pages using the tabs below. The embedded dashboard is fully interactive — use slicers, filters, and drill-throughs directly.</p>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="tab-bar">
+      <button class="tab active" data-page="overall" onclick="switchTab(this, 'overall')">
+        <span class="tab-icon">🌐</span> Overall
+      </button>
+      <button class="tab" data-page="vehicle" onclick="switchTab(this, 'vehicle')">
+        <span class="tab-icon">🚗</span> Vehicle Type
+      </button>
+      <button class="tab" data-page="revenue" onclick="switchTab(this, 'revenue')">
+        <span class="tab-icon">💰</span> Revenue
+      </button>
+      <button class="tab" data-page="cancellation" onclick="switchTab(this, 'cancellation')">
+        <span class="tab-icon">❌</span> Cancellation
+      </button>
+      <button class="tab" data-page="ratings" onclick="switchTab(this, 'ratings')">
+        <span class="tab-icon">⭐</span> Ratings
+      </button>
+    </div>
+
+    <!-- Page Description Strip -->
+    <div class="page-description" id="page-desc">
+      <strong>Overall</strong> — Tracks total bookings, booking value, date-wise ride volumes, and booking status breakdown across all time.
+    </div>
+
+    <!-- Embed Container -->
+    <div class="embed-wrapper">
+      <div class="embed-frame-box">
+        <!-- 
+          ============================================================
+          IMPORTANT: REPLACE THE SRC BELOW WITH YOUR POWER BI EMBED URL
+          
+          Steps to get your embed URL:
+          1. Publish the .pbix file to Power BI Service (app.powerbi.com)
+          2. Open the report → File → Embed report → Website or portal
+          3. Copy the embed URL/iframe src from the "Secure embed code"
+          4. Paste it below, replacing the placeholder src
+
+          The URL will look like:
+          https://app.powerbi.com/reportEmbed?reportId=YOUR_REPORT_ID&autoAuth=true&ctid=YOUR_TENANT_ID
+          ============================================================
+        -->
+        <iframe
+          id="powerbi-frame"
+          title="Ola Bookings Analytics Dashboard"
+          src="https://app.powerbi.com/reportEmbed?reportId=20c639c1-ca06-4de0-9a7a-da767804e65c&autoAuth=true&ctid=a57f7d92-038e-4d4c-8265-7cd2beb33b34"
+          frameborder="0"
+          allowFullScreen="true"
+          loading="lazy"
+        ></iframe>
+
+        <!-- Placeholder shown when no embed URL is set -->
+        <div class="embed-placeholder" id="embed-placeholder">
+          <div class="placeholder-inner">
+            <div class="placeholder-icon">📊</div>
+            <h3>Power BI Dashboard</h3>
+            <p>Replace <code>YOUR_POWERBI_EMBED_URL_HERE</code> in <code>index.html</code> with your actual Power BI embed URL to display the live interactive report here.</p>
+            <div class="placeholder-steps">
+              <div class="step"><span class="step-num">1</span> Publish <code>Ola_bookings.pbix</code> to Power BI Service</div>
+              <div class="step"><span class="step-num">2</span> Open report → Embed → Website or portal</div>
+              <div class="step"><span class="step-num">3</span> Copy the iframe <code>src</code> URL</div>
+              <div class="step"><span class="step-num">4</span> Paste it in <code>index.html</code> line ~103</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= INSIGHTS SECTION ======= -->
+  <section class="insights-section" id="insights">
+    <div class="section-header light">
+      <span class="section-tag alt">What We Analysed</span>
+      <h2>Key Dashboard Insights</h2>
+      <p>Each page of the Power BI report uncovers a distinct layer of the Ola booking ecosystem.</p>
+    </div>
+
+    <div class="insights-grid">
+      <div class="insight-card" style="--accent:#00c853">
+        <div class="insight-top">
+          <span class="insight-num">01</span>
+          <span class="insight-emoji">🌐</span>
+        </div>
+        <h3>Overall Performance</h3>
+        <p>Tracks total bookings and booking value with a date-wise ride volume line chart and a booking status pie chart. Gives a bird's-eye view of the entire operation.</p>
+        <div class="insight-tags">
+          <span>Line Chart</span><span>Pie Chart</span><span>KPI Cards</span>
+        </div>
+      </div>
+
+      <div class="insight-card" style="--accent:#2979ff">
+        <div class="insight-top">
+          <span class="insight-num">02</span>
+          <span class="insight-emoji">🚗</span>
+        </div>
+        <h3>Vehicle Type Breakdown</h3>
+        <p>Compares performance across Ola's vehicle categories — Mini, Micro, Prime, Auto and more — across booking counts, distances, and values using detailed KPI cards.</p>
+        <div class="insight-tags">
+          <span>KPI Cards</span><span>Vehicle Segments</span><span>Comparison</span>
+        </div>
+      </div>
+
+      <div class="insight-card" style="--accent:#ff6d00">
+        <div class="insight-top">
+          <span class="insight-num">03</span>
+          <span class="insight-emoji">💰</span>
+        </div>
+        <h3>Revenue Analysis</h3>
+        <p>Examines revenue by payment method (cash, UPI, card, wallet) and date-wise distance trends. Also surfaces the top 6 high-value customers in a detailed table.</p>
+        <div class="insight-tags">
+          <span>Column Charts</span><span>Top Customers</span><span>Payment Methods</span>
+        </div>
+      </div>
+
+      <div class="insight-card" style="--accent:#d500f9">
+        <div class="insight-top">
+          <span class="insight-num">04</span>
+          <span class="insight-emoji">❌</span>
+        </div>
+        <h3>Cancellation Patterns</h3>
+        <p>Breaks down cancellations by both customer and driver sides. KPI cards track succeeded vs cancelled ride totals, and the cancellation rate in real time.</p>
+        <div class="insight-tags">
+          <span>Pie Charts</span><span>Cancellation Rate</span><span>Driver vs Customer</span>
+        </div>
+      </div>
+
+      <div class="insight-card" style="--accent:#ffab00">
+        <div class="insight-top">
+          <span class="insight-num">05</span>
+          <span class="insight-emoji">⭐</span>
+        </div>
+        <h3>Ratings Deep Dive</h3>
+        <p>Explores driver and customer rating distributions with multi-dimensional KPI cards. Identifies service quality trends and highlights rating disparities across vehicle types.</p>
+        <div class="insight-tags">
+          <span>Rating Cards</span><span>Driver Ratings</span><span>Customer Ratings</span>
+        </div>
+      </div>
+
+      <div class="insight-card team-card" style="--accent:#00bcd4">
+        <div class="insight-top">
+          <span class="insight-num">✦</span>
+          <span class="insight-emoji">🎓</span>
+        </div>
+        <h3>Group Project</h3>
+        <p>Built as a final year college project. The Power BI report was developed by the team and integrated into this web platform for presentation and hosting on GitHub Pages.</p>
+        <div class="insight-tags">
+          <span>Power BI</span><span>GitHub Pages</span><span>Final Year</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= ABOUT ======= -->
+  <section class="about-section" id="about">
+    <div class="about-inner">
+      <div class="about-text">
+        <span class="section-tag">About This Project</span>
+        <h2>Built for Understanding Urban Mobility</h2>
+        <p>
+          This project analyses Ola cab booking data to surface actionable insights about ride volume trends, 
+          revenue composition, cancellation behaviour, and service quality ratings. 
+          The interactive Power BI report is embedded directly into this website for a seamless analytics experience.
+        </p>
+        <p>
+          The data pipeline was cleaned and structured to power 5 focused dashboard pages, 
+          each with date slicers for flexible time-range exploration.
+        </p>
+        <div class="tech-stack">
+          <div class="tech-pill">Power BI</div>
+          <div class="tech-pill">DAX</div>
+          <div class="tech-pill">HTML / CSS / JS</div>
+          <div class="tech-pill">GitHub Pages</div>
+          <div class="tech-pill">Data Cleaning</div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="visual-ring">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+          <div class="center-icon">🛺</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-dot small"></span>
+        OLA <span class="accent">Analytics</span>
+      </div>
+      <p class="footer-copy">Final Year Group Project · Built with Power BI & GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
